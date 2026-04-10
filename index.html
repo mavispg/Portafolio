@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pool Rojas | Portafolio - Arquitectura de Software</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Supabase Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <canvas id="canvas-bg"></canvas>
+
+    <div class="overlay-container">
+        <!-- Barra de Navegación -->
+        <nav class="navbar">
+            <div class="logo">
+                <img src="upla-logo.png" alt="Logo UPLA" class="icon-img">
+                <div class="brand">
+                    <h2>Pool Fabian Rojas Gutiérrez</h2>
+                    <p>PORTAFOLIO UPLA</p>
+                </div>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="#" data-target="inicio" class="nav-btn active">Inicio</a></li>
+                <li><a href="#" data-target="unidad1" class="nav-btn">Unidad I</a></li>
+                <li><a href="#" data-target="unidad2" class="nav-btn">Unidad II</a></li>
+                <li><a href="#" data-target="unidad3" class="nav-btn">Unidad III</a></li>
+                <li><a href="#" data-target="unidad4" class="nav-btn">Unidad IV</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="btn-login" id="login-btn">
+                    <svg stroke="currentColor" fill="none" class="auth-icon" stroke-width="2" viewBox="0 0 24 24" height="1.2em" width="1.2em"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    <span id="auth-text">Iniciar Sesión</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- SECCIONES -->
+        <div id="content-area">
+            
+            <!-- SECCION: INICIO -->
+            <main id="inicio" class="section-view" style="display: flex;">
+                <div class="hero">
+                    <div class="hero-content">
+                        <div class="hero-text">
+                            <h1>MI <span class="highlight">PORTAFOLIO</span></h1>
+                            <h2>Arquitectura de<br> Software</h2>
+                            <p class="subtitle">Ingeniería de Sistemas y Computación</p>
+                            <button class="btn-primary" onclick="document.querySelector('[data-target=\'unidad1\']').click()">Ver Proyectos Recientes</button>
+                        </div>
+                        <div class="hero-card">
+                            <div class="glass-panel">
+                                <div class="card-header">
+                                    <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                                </div>
+                                <div class="card-body">
+                                    <h3>Acerca del Curso</h3>
+                                    <p>En este portafolio se presentarán los trabajos desarrollados en el curso de <strong>Arquitectura de Software</strong>, organizados por unidades y semanas.</p>
+                                    <p>Se abordarán temas como el diseño de sistemas, patrones arquitectónicos, modelado de soluciones y buenas prácticas para el desarrollo de software eficiente, escalable y mantenible.</p>
+                                    <div class="tags">
+                                        <span>#Sistemas</span><span>#Diseño</span><span>#Escalabilidad</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- SECCION: UNIDAD 1 -->
+            <main id="unidad1" class="section-view unidad-container" style="display: none;">
+                <h1 class="unidad-title">UNIDAD <span class="highlight">I</span></h1>
+                <div class="accordion">
+                    <!-- Semana 1 -->
+                    <div class="accordion-item active" data-week="1">
+                        <div class="accordion-header">
+                            <h3>SEMANA 1</h3>
+                            <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                        <div class="accordion-content" style="max-height: auto;">
+                            <!-- MOCK FILE LIST -->
+                            <div class="file-list-container"></div>
+
+                            <div class="upload-area">
+                                <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M7 16a4 4 0 01-.88-7.9A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                                <p>Arrastra el archivo aquí para subirlos al sistema</p><p class="text-sm">o</p>
+                                <label class="btn-upload">Buscar archivo<input type="file" class="file-input" hidden></label>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Semana 2 -->
+                    <div class="accordion-item" data-week="2">
+                        <div class="accordion-header">
+                            <h3>SEMANA 2</h3>
+                            <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="file-list-container"></div>
+                            <div class="upload-area">
+                                <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M7 16a4 4 0 01-.88-7.9A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                                <p>Arrastra el archivo aquí para subirlos al sistema</p><p class="text-sm">o</p>
+                                <label class="btn-upload">Buscar archivo<input type="file" class="file-input" hidden></label>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Semana 3 -->
+                    <div class="accordion-item" data-week="3">
+                        <div class="accordion-header">
+                            <h3>SEMANA 3</h3>
+                            <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="file-list-container"></div>
+                            <div class="upload-area">
+                                <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M7 16a4 4 0 01-.88-7.9A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                                <p>Arrastra el archivo aquí para subirlos al sistema</p><p class="text-sm">o</p>
+                                <label class="btn-upload">Buscar archivo<input type="file" class="file-input" hidden></label>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Semana 4 -->
+                    <div class="accordion-item" data-week="4">
+                        <div class="accordion-header">
+                            <h3>SEMANA 4</h3>
+                            <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="file-list-container"></div>
+                            <div class="upload-area">
+                                <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M7 16a4 4 0 01-.88-7.9A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                                <p>Arrastra el archivo aquí para subirlos al sistema</p><p class="text-sm">o</p>
+                                <label class="btn-upload">Buscar archivo<input type="file" class="file-input" hidden></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- SECCION: UNIDAD 2 -->
+            <main id="unidad2" class="section-view unidad-container" style="display: none;">
+                <h1 class="unidad-title">UNIDAD <span class="highlight">II</span></h1>
+                <div class="accordion">
+                    <!-- Semana 5 -->
+                    <div class="accordion-item active" data-week="5">
+                        <div class="accordion-header">
+                            <h3>SEMANA 5</h3>
+                            <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                        <div class="accordion-content" style="max-height: auto;">
+                            <div class="file-list-container"></div>
+                            <div class="upload-area">
+                                <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M7 16a4 4 0 01-.88-7.9A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                                <p>Arrastra el archivo aquí para subirlos al sistema</p><p class="text-sm">o</p>
+                                <label class="btn-upload">Buscar archivo<input type="file" class="file-input" hidden></label>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Semana 6 -->
+                    <div class="accordion-item" data-week="6">
+                        <div class="accordion-header">
+                            <h3>SEMANA 6</h3>
+                            <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="file-list-container"></div>
+                            <div class="upload-area">
+                                <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M7 16a4 4 0 01-.88-7.9A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                                <p>Arrastra el archivo aquí para subirlos al sistema</p><p class="text-sm">o</p>
+                                <label class="btn-upload">Buscar archivo<input type="file" class="file-input" hidden></label>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Semana 7 -->
+                    <div class="accordion-item" data-week="7">
+                        <div class="accordion-header">
+                            <h3>SEMANA 7</h3>
+                            <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="file-list-container"></div>
+                            <div class="upload-area">
+                                <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M7 16a4 4 0 01-.88-7.9A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                                <p>Arrastra el archivo aquí para subirlos al sistema</p><p class="text-sm">o</p>
+                                <label class="btn-upload">Buscar archivo<input type="file" class="file-input" hidden></label>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Semana 8 -->
+                    <div class="accordion-item" data-week="8">
+                        <div class="accordion-header">
+                            <h3>SEMANA 8</h3>
+                            <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="file-list-container"></div>
+                            <div class="upload-area">
+                                <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M7 16a4 4 0 01-.88-7.9A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                                <p>Arrastra el archivo aquí para subirlos al sistema</p><p class="text-sm">o</p>
+                                <label class="btn-upload">Buscar archivo<input type="file" class="file-input" hidden></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- SECCION: UNIDAD 3 -->
+            <main id="unidad3" class="section-view unidad-container" style="display: none;">
+                <h1 class="unidad-title">UNIDAD <span class="highlight">III</span></h1>
+                <div class="accordion">
+                    <!-- Semana 9 -->
+                    <div class="accordion-item active" data-week="9">
+                        <div class="accordion-header">
+                            <h3>SEMANA 9</h3>
+                            <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                        <div class="accordion-content" style="max-height: auto;">
+                            <div class="file-list-container"></div>
+                            <div class="upload-area">
+                                <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M7 16a4 4 0 01-.88-7.9A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                                <p>Arrastra el archivo aquí para subirlos al sistema</p><p class="text-sm">o</p>
+                                <label class="btn-upload">Buscar archivo<input type="file" class="file-input" hidden></label>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Semana 10 -->
+                    <div class="accordion-item" data-week="10">
+                        <div class="accordion-header">
+                            <h3>SEMANA 10</h3>
+                            <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="file-list-container"></div>
+                            <div class="upload-area">
+                                <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M7 16a4 4 0 01-.88-7.9A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                                <p>Arrastra el archivo aquí para subirlos al sistema</p><p class="text-sm">o</p>
+                                <label class="btn-upload">Buscar archivo<input type="file" class="file-input" hidden></label>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Semana 11 -->
+                    <div class="accordion-item" data-week="11">
+                        <div class="accordion-header">
+                            <h3>SEMANA 11</h3>
+                            <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="file-list-container"></div>
+                            <div class="upload-area">
+                                <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M7 16a4 4 0 01-.88-7.9A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                                <p>Arrastra el archivo aquí para subirlos al sistema</p><p class="text-sm">o</p>
+                                <label class="btn-upload">Buscar archivo<input type="file" class="file-input" hidden></label>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Semana 12 -->
+                    <div class="accordion-item" data-week="12">
+                        <div class="accordion-header">
+                            <h3>SEMANA 12</h3>
+                            <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="file-list-container"></div>
+                            <div class="upload-area">
+                                <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M7 16a4 4 0 01-.88-7.9A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                                <p>Arrastra el archivo aquí para subirlos al sistema</p><p class="text-sm">o</p>
+                                <label class="btn-upload">Buscar archivo<input type="file" class="file-input" hidden></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- SECCION: UNIDAD 4 -->
+            <main id="unidad4" class="section-view unidad-container" style="display: none;">
+                <h1 class="unidad-title">UNIDAD <span class="highlight">IV</span></h1>
+                <div class="accordion">
+                    <!-- Semana 13 -->
+                    <div class="accordion-item active" data-week="13">
+                        <div class="accordion-header">
+                            <h3>SEMANA 13</h3>
+                            <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                        <div class="accordion-content" style="max-height: auto;">
+                            <div class="file-list-container"></div>
+                            <div class="upload-area">
+                                <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M7 16a4 4 0 01-.88-7.9A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                                <p>Arrastra el archivo aquí para subirlos al sistema</p><p class="text-sm">o</p>
+                                <label class="btn-upload">Buscar archivo<input type="file" class="file-input" hidden></label>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Semana 14 -->
+                    <div class="accordion-item" data-week="14">
+                        <div class="accordion-header">
+                            <h3>SEMANA 14</h3>
+                            <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="file-list-container"></div>
+                            <div class="upload-area">
+                                <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M7 16a4 4 0 01-.88-7.9A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                                <p>Arrastra el archivo aquí para subirlos al sistema</p><p class="text-sm">o</p>
+                                <label class="btn-upload">Buscar archivo<input type="file" class="file-input" hidden></label>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Semana 15 -->
+                    <div class="accordion-item" data-week="15">
+                        <div class="accordion-header">
+                            <h3>SEMANA 15</h3>
+                            <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="file-list-container"></div>
+                            <div class="upload-area">
+                                <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M7 16a4 4 0 01-.88-7.9A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                                <p>Arrastra el archivo aquí para subirlos al sistema</p><p class="text-sm">o</p>
+                                <label class="btn-upload">Buscar archivo<input type="file" class="file-input" hidden></label>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Semana 16 -->
+                    <div class="accordion-item" data-week="16">
+                        <div class="accordion-header">
+                            <h3>SEMANA 16</h3>
+                            <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="file-list-container"></div>
+                            <div class="upload-area">
+                                <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M7 16a4 4 0 01-.88-7.9A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                                <p>Arrastra el archivo aquí para subirlos al sistema</p><p class="text-sm">o</p>
+                                <label class="btn-upload">Buscar archivo<input type="file" class="file-input" hidden></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+        </div>
+    </div>
+
+    <!-- Modal de Login -->
+    <div id="login-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <img src="upla-logo-vertical.png" alt="Logo UPLA" class="modal-logo">
+                <p>Bienvenido al Sistema</p>
+            </div>
+            <form class="login-form" id="login-form">
+                <div class="input-group">
+                    <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    <input type="text" id="username" placeholder="Usuario" required>
+                </div>
+                <div class="input-group">
+                    <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0110 0v4"></path></svg>
+                    <input type="password" id="password" placeholder="Contraseña" required>
+                </div>
+                <button type="submit" class="btn-ingresar">INGRESAR</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+
+    <!-- Modal de Vista Previa -->
+    <div id="preview-modal" class="modal-overlay">
+        <div class="modal-content preview-content">
+            <span class="close-preview">&times;</span>
+            <div id="preview-body">
+                <!-- El contenido (Imagen o PDF) se cargará aquí dinámicamente -->
+            </div>
+            <div class="preview-footer">
+                <p id="preview-filename"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
